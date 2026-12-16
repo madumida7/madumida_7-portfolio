@@ -1,14 +1,21 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { EDUCATION_DATA, ROBOTICS_QUALIFICATION } from '../data/portfolioData';
-import { GraduationCap, Award, Calendar, TrendingUp, Sparkles, Bot, CheckCircle } from 'lucide-react';
+import { GraduationCap, Award, Bot } from 'lucide-react';
 
 export const EducationSection: React.FC = () => {
   return (
     <section id="education" className="py-20 md:py-28 relative">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55 }}
+          className="text-center max-w-2xl mx-auto mb-16 space-y-3"
+        >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/70 border border-pink-200 text-xs font-semibold text-[#831843]">
             <GraduationCap className="w-3.5 h-3.5 text-pink-600" />
             <span>Academic Qualifications & Trajectory</span>
@@ -19,14 +26,34 @@ export const EducationSection: React.FC = () => {
           <p className="text-sm sm:text-base text-[#61364a]">
             A documented track record of steady academic performance, consistency, and discipline.
           </p>
-        </div>
+        </motion.div>
 
         {/* Education Timeline */}
-        <div className="space-y-8 max-w-4xl mx-auto">
+        <div className="space-y-8 max-w-5xl mx-auto relative">
+          {/* Flowing Vertical Timeline Connector on desktop */}
+          <div className="hidden md:block absolute -left-6 top-6 bottom-6 w-4 pointer-events-none">
+            <svg className="w-full h-full" preserveAspectRatio="none">
+              <line
+                x1="8"
+                y1="0"
+                x2="8"
+                y2="100%"
+                stroke="#f472b6"
+                strokeOpacity="0.4"
+                strokeWidth="2"
+                className="animate-flow-dash"
+              />
+            </svg>
+          </div>
+
           {EDUCATION_DATA.map((edu, index) => (
-            <div
+            <motion.div
               key={edu.degree}
-              className="p-6 sm:p-8 rounded-3xl glass-panel border border-pink-200/80 shadow-md hover:border-pink-300 transition-all duration-300 relative overflow-hidden"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="p-6 sm:p-8 rounded-3xl glass-panel glass-panel-hover border border-pink-200/80 shadow-md hover:border-pink-300 transition-all duration-300 relative overflow-hidden"
             >
               {/* Top Row: Degree & Score */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
@@ -69,11 +96,17 @@ export const EducationSection: React.FC = () => {
                   {edu.details}
                 </p>
               )}
-            </div>
+            </motion.div>
           ))}
 
           {/* Additional Interdisciplinary Qualification: PG Diploma in Robotics */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-purple-50/80 via-pink-50/80 to-white border border-purple-200/80 shadow-md">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-purple-50/80 via-pink-50/80 to-white border border-purple-200/80 shadow-md glass-panel-hover"
+          >
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-pink-500 text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
@@ -97,7 +130,7 @@ export const EducationSection: React.FC = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
       </div>

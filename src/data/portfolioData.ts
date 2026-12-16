@@ -66,7 +66,9 @@ export const PROJECTS_DATA: ProjectItem[] = [
       "Developed an interactive Gradio interface powered by Groq LPU inference for fast, real-time job-application assistance"
     ],
     techStack: ["Python", "Groq LPU", "LangChain", "RAG", "FAISS", "Gradio", "LLMs"],
-    githubLink: "https://github.com/madumida7",
+    liveLink: "https://colab.research.google.com/github/madumida7/job-application-AI-AGENT/blob/main/Job_Application_Agent.ipynb",
+    liveLabel: "Open Colab Notebook",
+    githubLink: "https://github.com/madumida7/job-application-AI-AGENT",
     outcomeOrImpact: "Delivers fast, context-grounded career insights and tailored outreach drafts through low-latency Groq inference.",
     badge: "Generative AI & RAG",
     accentColor: "from-fuchsia-500 to-pink-500"

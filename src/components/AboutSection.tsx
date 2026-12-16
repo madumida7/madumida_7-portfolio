@@ -1,17 +1,24 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { PERSONAL_INFO, ROBOTICS_QUALIFICATION } from '../data/portfolioData';
 import { BookOpen, Globe2, Bot, Heart, Sparkles, CheckCircle2, Layers } from 'lucide-react';
 
 export const AboutSection: React.FC = () => {
   return (
     <section id="about" className="py-20 md:py-28 relative">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="text-center max-w-2xl mx-auto mb-16 space-y-3"
+        >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/70 border border-pink-200 text-xs font-semibold text-[#831843]">
             <Sparkles className="w-3.5 h-3.5 text-pink-600" />
-            <span>Personal Journey & Core Strengths</span>
+            <span>Personal Journey &amp; Core Strengths</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2d1120] tracking-tight">
             About Me
@@ -19,17 +26,23 @@ export const AboutSection: React.FC = () => {
           <p className="text-sm sm:text-base text-[#61364a]">
             An MCA scholar building end-to-end AI, full-stack web, and data visualization products with clarity and purpose.
           </p>
-        </div>
+        </motion.div>
 
         {/* Narrative Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           
           {/* Main Story Narrative & Core Strengths */}
-          <div className="lg:col-span-7 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-6"
+          >
             <div className="p-8 sm:p-10 rounded-3xl glass-panel border border-pink-200/80 shadow-md space-y-5 text-[#3b1d2c] leading-relaxed">
               <h3 className="font-serif text-2xl font-bold text-[#2d1120] flex items-center gap-2.5">
                 <BookOpen className="w-5 h-5 text-pink-600" />
-                <span>Curiosity, Consistency & End-to-End Engineering</span>
+                <span>Curiosity, Consistency &amp; End-to-End Engineering</span>
               </h3>
 
               {PERSONAL_INFO.aboutStory.map((paragraph, index) => (
@@ -41,15 +54,15 @@ export const AboutSection: React.FC = () => {
               <div className="pt-4 border-t border-pink-100 flex flex-wrap gap-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-[#702d4d]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Full-Stack Web & Cloud Deployment</span>
+                  <span>Full-Stack Web &amp; Cloud Deployment</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#702d4d]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>LLM, RAG & Computer Vision</span>
+                  <span>LLM, RAG &amp; Computer Vision</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-medium text-[#702d4d]">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  <span>Industrial & Teaching Exposure</span>
+                  <span>Industrial &amp; Teaching Exposure</span>
                 </div>
               </div>
             </div>
@@ -62,9 +75,10 @@ export const AboutSection: React.FC = () => {
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {PERSONAL_INFO.coreStrengths.map((strength) => (
-                  <div
+                  <motion.div
                     key={strength.title}
-                    className="p-4 rounded-2xl bg-pink-50/60 border border-pink-100/90 space-y-1"
+                    whileHover={{ y: -2 }}
+                    className="p-4 rounded-2xl bg-pink-50/60 border border-pink-100/90 space-y-1 transition-shadow hover:shadow-xs"
                   >
                     <h5 className="text-xs font-bold uppercase tracking-wider text-pink-800">
                       {strength.title}
@@ -72,17 +86,23 @@ export const AboutSection: React.FC = () => {
                     <p className="text-xs text-[#4e2b3c] leading-relaxed">
                       {strength.description}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Key Pillars & Interdisciplinary Pursuits */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
             
             {/* Japanese Language & Discipline Card */}
-            <div className="p-6 sm:p-7 rounded-3xl glass-panel border border-pink-200/80 shadow-md space-y-4 hover:border-pink-300 transition-all duration-300">
+            <div className="p-6 sm:p-7 rounded-3xl glass-panel glass-panel-hover border border-pink-200/80 shadow-md space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-pink-500 to-rose-400 text-white flex items-center justify-center shadow-xs">
                   <Globe2 className="w-5 h-5" />
@@ -97,7 +117,7 @@ export const AboutSection: React.FC = () => {
                   Japanese Language Proficiency
                 </h4>
                 <p className="text-xs text-pink-700 font-medium mt-0.5">
-                  Written Proficiency & Daily Self-Discipline
+                  Written Proficiency &amp; Daily Self-Discipline
                 </p>
               </div>
 
@@ -112,7 +132,7 @@ export const AboutSection: React.FC = () => {
             </div>
 
             {/* PG Diploma in Robotics Card */}
-            <div className="p-6 sm:p-7 rounded-3xl glass-panel border border-pink-200/80 shadow-md space-y-4 hover:border-pink-300 transition-all duration-300">
+            <div className="p-6 sm:p-7 rounded-3xl glass-panel glass-panel-hover border border-pink-200/80 shadow-md space-y-4">
               <div className="flex items-center justify-between">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-500 to-pink-500 text-white flex items-center justify-center shadow-xs">
                   <Bot className="w-5 h-5" />
@@ -127,7 +147,7 @@ export const AboutSection: React.FC = () => {
                   {ROBOTICS_QUALIFICATION.title}
                 </h4>
                 <p className="text-xs text-purple-700 font-medium mt-0.5">
-                  Interdisciplinary Automation & System Logic
+                  Interdisciplinary Automation &amp; System Logic
                 </p>
               </div>
 
@@ -139,10 +159,10 @@ export const AboutSection: React.FC = () => {
             {/* Interests Card */}
             <div className="p-6 rounded-3xl glass-panel border border-pink-200/80 shadow-sm space-y-3">
               <h4 className="font-serif text-base font-bold text-[#2d1120]">
-                Core Interests & Focus Areas
+                Core Interests &amp; Focus Areas
               </h4>
               <div className="flex flex-wrap gap-2">
-                {["Artificial Intelligence & RAG", "Full-Stack Web Development", "Image Processing (OpenCV)", "Data Visualization", "Robotics & Automation"].map((interest) => (
+                {['Artificial Intelligence & RAG', 'Full-Stack Web Development', 'Image Processing (OpenCV)', 'Data Visualization', 'Robotics & Automation'].map((interest) => (
                   <span
                     key={interest}
                     className="px-3 py-1 rounded-lg bg-white/80 border border-pink-200/80 text-xs font-medium text-[#592b41]"
@@ -153,7 +173,7 @@ export const AboutSection: React.FC = () => {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
         </div>
 

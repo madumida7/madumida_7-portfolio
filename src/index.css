@@ -13,33 +13,60 @@
 
 /* Glassmorphism & delicate aesthetic accents */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 220, 235, 0.6);
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(251, 207, 232, 0.7);
 }
 
 .glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel-hover:hover {
-  background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(244, 114, 182, 0.45);
-  box-shadow: 0 16px 32px -8px rgba(244, 114, 182, 0.12), 0 4px 12px -2px rgba(219, 39, 119, 0.04);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(244, 114, 182, 0.55);
+  box-shadow: 0 20px 40px -12px rgba(236, 72, 153, 0.16), 0 4px 14px -2px rgba(219, 39, 119, 0.06);
+  transform: translateY(-3px);
 }
 
 .glass-nav {
-  background: rgba(255, 245, 249, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(251, 207, 232, 0.5);
+  background: rgba(255, 245, 249, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(251, 207, 232, 0.65);
+  box-shadow: 0 6px 24px -10px rgba(219, 39, 119, 0.08);
+}
+
+/* Signature highlighted gradient rim for hero & featured frames */
+.highlight-frame {
+  position: relative;
+}
+
+.highlight-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(244, 114, 182, 0.55), rgba(253, 164, 175, 0.3), rgba(217, 70, 239, 0.45));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Architectural UI/UX coordinate hairline mesh */
+.bg-uiux-mesh {
+  background-image:
+    linear-gradient(to right, rgba(244, 114, 182, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 114, 182, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 /* Subtle ambient aura */
 .ambient-glow-pink {
-  background: radial-gradient(circle at 50% 50%, rgba(251, 207, 232, 0.45) 0%, rgba(255, 241, 246, 0) 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(251, 207, 232, 0.48) 0%, rgba(255, 241, 246, 0) 70%);
 }
 
 .ambient-glow-rose {
@@ -49,8 +76,70 @@
 /* Delicate subtle texture pattern */
 .bg-delicate-pattern {
   background-color: #fff5f9;
-  background-image: radial-gradient(rgba(244, 114, 182, 0.08) 1px, transparent 0);
+  background-image: radial-gradient(rgba(244, 114, 182, 0.09) 1px, transparent 0);
   background-size: 28px 28px;
+}
+
+/* Flowing gradient & SVG dash animations */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes gentleWave {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-18px) translateY(8px);
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flowDash 2.4s linear infinite;
+}
+
+.animate-gentle-wave {
+  animation: gentleWave 12s ease-in-out infinite;
+}
+
+.animate-slow-orbit {
+  animation: slowOrbit 48s linear infinite;
+  transform-origin: center;
+}
+
+.animate-slow-orbit-reverse {
+  animation: slowOrbitReverse 64s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow-dash,
+  .animate-gentle-wave,
+  .animate-slow-orbit,
+  .animate-slow-orbit-reverse {
+    animation: none !important;
+  }
 }
 
 /* Custom scrollbar */

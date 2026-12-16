@@ -1,16 +1,23 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { CERTIFICATIONS_DATA, PERSONAL_INFO } from '../data/portfolioData';
 import { Award, Compass, Target, Sparkles, CheckCircle2, ShieldCheck, ExternalLink } from 'lucide-react';
 
 export const CertificationsGoalsSection: React.FC = () => {
   return (
-    <section className="py-20 bg-gradient-to-b from-transparent via-[#fff0f6]/50 to-transparent relative">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="py-20 md:py-24 bg-gradient-to-b from-transparent via-[#fff0f6]/50 to-transparent relative">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left Column: Certifications */}
-          <div className="lg:col-span-6 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-6 space-y-6"
+          >
             <div className="space-y-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/70 border border-pink-200 text-xs font-semibold text-[#831843]">
                 <Award className="w-3.5 h-3.5 text-pink-600" />
@@ -25,10 +32,14 @@ export const CertificationsGoalsSection: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              {CERTIFICATIONS_DATA.map((cert) => (
-                <div
+              {CERTIFICATIONS_DATA.map((cert, idx) => (
+                <motion.div
                   key={cert.title}
-                  className="p-5 rounded-2xl glass-panel border border-pink-200/80 shadow-xs hover:shadow-md hover:border-pink-300 transition-all duration-300 flex flex-col justify-between"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-30px' }}
+                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  className="p-5 rounded-2xl glass-panel glass-panel-hover border border-pink-200/80 shadow-xs hover:shadow-md hover:border-pink-300 transition-all duration-300 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
@@ -61,13 +72,19 @@ export const CertificationsGoalsSection: React.FC = () => {
                       {cert.category}
                     </span>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Career Vision & Objectives */}
-          <div className="lg:col-span-6 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-50px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-6 space-y-6"
+          >
             <div className="space-y-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/70 border border-pink-200 text-xs font-semibold text-[#831843]">
                 <Compass className="w-3.5 h-3.5 text-pink-600" />
@@ -83,7 +100,7 @@ export const CertificationsGoalsSection: React.FC = () => {
 
             <div className="space-y-4 pt-2">
               {/* Short-Term Goal */}
-              <div className="p-6 rounded-2xl glass-panel border border-pink-200/80 shadow-xs space-y-3">
+              <div className="p-6 rounded-2xl glass-panel glass-panel-hover border border-pink-200/80 shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-800">
                     <Target className="w-4 h-4 text-pink-600" />
@@ -109,7 +126,7 @@ export const CertificationsGoalsSection: React.FC = () => {
               </div>
 
               {/* Long-Term Goal */}
-              <div className="p-6 rounded-2xl glass-panel border border-pink-200/80 shadow-xs space-y-3">
+              <div className="p-6 rounded-2xl glass-panel glass-panel-hover border border-pink-200/80 shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-800">
                     <Sparkles className="w-4 h-4 text-rose-600" />
@@ -131,7 +148,7 @@ export const CertificationsGoalsSection: React.FC = () => {
               </div>
             </div>
 
-          </div>
+          </motion.div>
 
         </div>
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { Mail, Github, Copy, Check, Send, MapPin, GraduationCap, MessageSquare, Phone } from 'lucide-react';
 
@@ -26,10 +27,16 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" className="py-20 md:py-28 relative">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.55 }}
+          className="text-center max-w-2xl mx-auto mb-16 space-y-3"
+        >
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-100/70 border border-pink-200 text-xs font-semibold text-[#831843]">
             <Mail className="w-3.5 h-3.5 text-pink-600" />
             <span>Connect & Inquire</span>
@@ -40,12 +47,18 @@ export const ContactSection: React.FC = () => {
           <p className="text-sm sm:text-base text-[#61364a]">
             I welcome discussions regarding internships, entry-level software & AI roles, or technical collaborations.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start max-w-6xl mx-auto">
           
           {/* Left Column: Direct Contact Info & Channels */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-5 space-y-6"
+          >
             <div className="p-6 sm:p-8 rounded-3xl glass-panel border border-pink-200/80 shadow-md space-y-5">
               
               <div>
@@ -144,10 +157,16 @@ export const ContactSection: React.FC = () => {
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Contact Message Form */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7"
+          >
             <div className="p-6 sm:p-8 rounded-3xl glass-panel border border-pink-200/80 shadow-md">
               {formSubmitted ? (
                 <div className="py-12 text-center space-y-4">
@@ -254,7 +273,7 @@ export const ContactSection: React.FC = () => {
                 </form>
               )}
             </div>
-          </div>
+          </motion.div>
 
         </div>
 
